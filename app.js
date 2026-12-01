@@ -5,18 +5,23 @@
   /* ---------- Logo Preloader ---------- */
   const preloader = document.getElementById("preloader");
   if (preloader) {
-    const hidePreloader = () => preloader.classList.add("is-done");
+    const hidePreloader = () => {
+      preloader.classList.add("is-done");
+      document.body.classList.remove("is-loading");
+    };
     if (reducedMotion) {
       hidePreloader();
     } else {
-      const minDelay = new Promise((r) => setTimeout(r, 650));
+      const minDelay = new Promise((r) => setTimeout(r, 1500));
       const pageReady =
         document.readyState === "complete"
           ? Promise.resolve()
           : new Promise((r) => window.addEventListener("load", r, { once: true }));
       Promise.all([minDelay, pageReady]).then(hidePreloader);
-      setTimeout(hidePreloader, 2200);
+      setTimeout(hidePreloader, 3200);
     }
+  } else {
+    document.body.classList.remove("is-loading");
   }
 
   const ICONS = {
