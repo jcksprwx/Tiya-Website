@@ -59,6 +59,93 @@ code {
 }
 .skip:focus { top: 12px; }
 
+/* ---------- Logo Preloader ---------- */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, rgba(122, 60, 245, 0.14), #050508 62%);
+  transition: opacity 0.5s var(--ease), visibility 0.5s var(--ease);
+}
+.preloader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.preloader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.preloader__logo-wrap {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+}
+.preloader__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  padding: 2px;
+  background: conic-gradient(from 0deg, #ff2433, #a855f7, #38bdf8, #10b981, #ff2433);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: preloader-spin 1.8s linear infinite;
+}
+.preloader__logo {
+  width: 76px;
+  height: 76px;
+  filter: drop-shadow(0 12px 28px rgba(122, 60, 245, 0.45));
+  animation: preloader-float 1.6s ease-in-out infinite alternate;
+}
+.preloader__brand {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.preloader__brand b {
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--red-2), var(--violet-2), #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.preloader__bar {
+  width: 140px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.preloader__bar span {
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ff2433, #a855f7, #38bdf8);
+  animation: preloader-slide 1s ease-in-out infinite alternate;
+}
+
+@keyframes preloader-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes preloader-float {
+  from { transform: translateY(2px) scale(0.97); }
+  to { transform: translateY(-4px) scale(1.03); }
+}
+@keyframes preloader-slide {
+  from { transform: translateX(-20%); }
+  to { transform: translateX(140%); }
+}
+
 /* ---------- Architectural Background ---------- */
 .bg-grid {
   position: fixed; inset: 0; z-index: -2; pointer-events: none;
@@ -595,7 +682,7 @@ code {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .aurora-orb, .hero__dot, .text-gradient { animation: none !important; }
+  .aurora-orb, .hero__dot, .text-gradient, .preloader__ring, .preloader__logo, .preloader__bar span { animation: none !important; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .project-card, .bento-card, .btn, .card-btn { transition: none; }
 }

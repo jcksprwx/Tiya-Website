@@ -17,12 +17,25 @@
   <meta property="og:url" content="https://tiya.pages.dev/">
 
   <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="apple-touch-icon" href="logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Animated Logo Loading Screen -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__logo-wrap">
+        <div class="preloader__ring"></div>
+        <img class="preloader__logo" src="logo.svg" alt="" width="76" height="76">
+      </div>
+      <div class="preloader__brand">Tiya's <b>Garden</b></div>
+      <div class="preloader__bar"><span></span></div>
+    </div>
+  </div>
+
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-aurora" aria-hidden="true">
     <div class="aurora-orb aurora-orb--1"></div>
