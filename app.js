@@ -1,0 +1,354 @@
+(() => {
+  const projects = window.TIYA_PROJECTS || [];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const ICONS = {
+    download: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+    music: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+    play: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>`,
+    plus: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+    check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+    external: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
+    github: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.84 1.18 3.1 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>`
+  };
+
+  /* ---------- Sticky Nav ---------- */
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 18);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Render Filters & Projects ---------- */
+  const filterBar = document.getElementById("filter-bar");
+  const grid = document.getElementById("projects-grid");
+  const statProjects = document.getElementById("stat-projects");
+  const footerLinks = document.getElementById("footer-links");
+
+  if (statProjects) statProjects.textContent = String(projects.length);
+
+  const categories = ["All", ...new Set(projects.map((p) => p.category))];
+  let activeCategory = "All";
+
+  function renderFilters() {
+    filterBar.innerHTML = "";
+    categories.forEach((cat) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "filter-btn" + (cat === activeCategory ? " is-active" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(cat === activeCategory));
+      btn.textContent = cat;
+      btn.addEventListener("click", () => {
+        activeCategory = cat;
+        renderFilters();
+        renderProjects();
+      });
+      filterBar.appendChild(btn);
+    });
+  }
+
+  function createProjectCard(p, index) {
+    const card = document.createElement("article");
+    card.className = "project-card reveal";
+    card.style.setProperty("--card-accent", p.accent || "#7a3cf5");
+    card.style.setProperty("--card-accent-2", p.accent2 || "#ff0033");
+    card.style.setProperty("--d", `${index * 80}ms`);
+
+    const tags = [...(p.platforms || []), ...(p.stack || [])];
+
+    card.innerHTML = `
+      <div class="project-card__top">
+        <div class="project-card__icon" aria-hidden="true">
+          ${ICONS[p.icon] || ICONS.play}
+        </div>
+        <div class="project-card__meta">
+          <span class="badge badge--live">${p.status || "Active"}</span>
+          <span class="badge" data-release="${p.repo || ""}">Latest</span>
+          <span class="badge" data-stars="${p.repo || ""}">★ —</span>
+        </div>
+      </div>
+
+      <h3 class="project-card__title">${p.name}</h3>
+      <p class="project-card__tagline">${p.tagline}</p>
+      <p class="project-card__desc">${p.description}</p>
+
+      <ul class="project-card__highlights">
+        ${(p.highlights || [])
+          .map((h) => `<li>${ICONS.check}<span>${h}</span></li>`)
+          .join("")}
+      </ul>
+
+      <div class="project-card__tags">
+        ${tags.map((t) => `<span class="tag">${t}</span>`).join("")}
+      </div>
+
+      <div class="project-card__actions">
+        <a class="card-btn card-btn--primary" href="${p.website}" target="_blank" rel="noopener">
+          <span>Visit Website</span>
+          ${ICONS.external}
+        </a>
+        <a class="card-btn card-btn--gh" href="${p.github}" target="_blank" rel="noopener" aria-label="${p.name} on GitHub">
+          ${ICONS.github}
+          <span>GitHub</span>
+        </a>
+      </div>
+    `;
+
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    });
+
+    return card;
+  }
+
+  function createFutureCard(index) {
+    const card = document.createElement("article");
+    card.className = "project-card project-card--future reveal";
+    card.style.setProperty("--d", `${index * 80}ms`);
+    card.innerHTML = `
+      <div class="project-card__icon" aria-hidden="true">${ICONS.plus}</div>
+      <h3 class="project-card__title">More on the way</h3>
+      <p class="project-card__desc" style="max-width: 320px; margin-bottom: 18px;">
+        New native tools are actively being built. Follow on GitHub to catch the next Tiya release.
+      </p>
+      <a class="card-btn card-btn--gh" href="https://github.com/jcksprwx" target="_blank" rel="noopener">
+        ${ICONS.github}
+        <span>Follow @jcksprwx</span>
+      </a>
+    `;
+    return card;
+  }
+
+  function renderProjects() {
+    grid.innerHTML = "";
+    const filtered =
+      activeCategory === "All"
+        ? projects
+        : projects.filter((p) => p.category === activeCategory);
+
+    filtered.forEach((p, idx) => grid.appendChild(createProjectCard(p, idx)));
+    if (activeCategory === "All") {
+      grid.appendChild(createFutureCard(filtered.length));
+    }
+    observeReveals();
+    applyCachedGitHubStats();
+  }
+
+  function renderFooterLinks() {
+    if (!footerLinks) return;
+    footerLinks.innerHTML =
+      projects
+        .map(
+          (p) =>
+            `<a href="${p.website}" target="_blank" rel="noopener">${p.shortName || p.name}</a>`
+        )
+        .join("") +
+      `<a href="https://github.com/jcksprwx" target="_blank" rel="noopener">GitHub</a>`;
+  }
+
+  /* ---------- Scroll Reveal ---------- */
+  let observer;
+  function observeReveals() {
+    const items = document.querySelectorAll(".reveal:not(.is-visible)");
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+    if (!observer) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+      );
+    }
+    items.forEach((el) => observer.observe(el));
+  }
+
+  /* ---------- Live GitHub Stats (Cached in sessionStorage) ---------- */
+  const ghCache = {};
+
+  function formatCount(n) {
+    if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "k";
+    return String(n);
+  }
+
+  function applyCachedGitHubStats() {
+    let totalStars = 0;
+    let hasAny = false;
+
+    projects.forEach((p) => {
+      if (!p.repo) return;
+      const data = ghCache[p.repo];
+      if (!data) return;
+
+      if (typeof data.stars === "number") {
+        hasAny = true;
+        totalStars += data.stars;
+        document
+          .querySelectorAll(`[data-stars="${p.repo}"]`)
+          .forEach((el) => (el.textContent = `★ ${formatCount(data.stars)}`));
+      }
+      if (data.tag) {
+        document
+          .querySelectorAll(`[data-release="${p.repo}"]`)
+          .forEach((el) => (el.textContent = data.tag));
+      }
+    });
+
+    if (hasAny) {
+      const totalEl = document.getElementById("total-stars");
+      const statStars = document.getElementById("stat-stars");
+      if (totalEl) totalEl.textContent = `★ ${formatCount(totalStars)}`;
+      if (statStars) statStars.textContent = formatCount(totalStars);
+    }
+  }
+
+  async function fetchGitHubStats() {
+    const cacheKey = "tiya_gh_stats_v1";
+    try {
+      const saved = sessionStorage.getItem(cacheKey);
+      if (saved) {
+        Object.assign(ghCache, JSON.parse(saved));
+        applyCachedGitHubStats();
+        return;
+      }
+    } catch (_) {}
+
+    await Promise.all(
+      projects.map(async (p) => {
+        if (!p.repo) return;
+        ghCache[p.repo] = ghCache[p.repo] || {};
+        try {
+          const [repoRes, relRes] = await Promise.all([
+            fetch(`https://api.github.com/repos/${p.repo}`),
+            fetch(`https://api.github.com/repos/${p.repo}/releases/latest`)
+          ]);
+          if (repoRes.ok) {
+            const repoJson = await repoRes.json();
+            ghCache[p.repo].stars = repoJson.stargazers_count;
+          }
+          if (relRes.ok) {
+            const relJson = await relRes.json();
+            ghCache[p.repo].tag = relJson.tag_name;
+          }
+        } catch (_) {}
+      })
+    );
+
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify(ghCache));
+    } catch (_) {}
+    applyCachedGitHubStats();
+  }
+
+  /* ---------- Hero Interactive Particle Canvas ---------- */
+  function initHeroCanvas() {
+    const canvas = document.getElementById("hero-canvas");
+    if (!canvas || reducedMotion) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pointer = { x: -9999, y: -9999 };
+    const particles = [];
+    const COUNT = 44;
+
+    function resize() {
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function seed() {
+      particles.length = 0;
+      for (let i = 0; i < COUNT; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.6 + 0.8
+        });
+      }
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const a = particles[i];
+        a.x += a.vx;
+        a.y += a.vy;
+
+        if (a.x < 0 || a.x > width) a.vx *= -1;
+        if (a.y < 0 || a.y > height) a.vy *= -1;
+
+        const dxP = pointer.x - a.x;
+        const dyP = pointer.y - a.y;
+        const distP = Math.hypot(dxP, dyP);
+        if (distP < 140 && distP > 1) {
+          a.x -= (dxP / distP) * 0.35;
+          a.y -= (dyP / distP) * 0.35;
+        }
+
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.36)";
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const b = particles[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(168, 117, 255, ${(1 - dist / 130) * 0.16})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    window.addEventListener("resize", () => {
+      resize();
+      seed();
+    });
+    canvas.parentElement.addEventListener("pointermove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+    });
+    canvas.parentElement.addEventListener("pointerleave", () => {
+      pointer.x = -9999;
+      pointer.y = -9999;
+    });
+
+    resize();
+    seed();
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- Init ---------- */
+  renderFilters();
+  renderProjects();
+  renderFooterLinks();
+  observeReveals();
+  initHeroCanvas();
+  fetchGitHubStats();
+})();

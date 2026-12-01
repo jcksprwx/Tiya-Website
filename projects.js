@@ -1,0 +1,89 @@
+/**
+ * Tiya Ecosystem — Project Registry
+ * ------------------------------------------------------------
+ * Want to add a new project in the future?
+ * Just append a new object to `TIYA_PROJECTS` below and push!
+ * Everything (cards, filters, live GitHub stars, latest release
+ * tags, and stats) updates automatically.
+ */
+
+window.TIYA_SITE = {
+  brand: "Tiya's Garden",
+  tagline: "Native, fast, zero-bloat desktop software.",
+  author: "Rituraj",
+  githubProfile: "https://github.com/jcksprwx",
+  domain: "https://tiya.pages.dev",
+  email: "https://itsmadhav.in"
+};
+
+window.TIYA_PROJECTS = [
+  {
+    id: "tdm",
+    name: "Tiya Download Manager",
+    shortName: "TDM",
+    category: "Utilities",
+    status: "Active",
+    tagline: "The download manager you already know, rebuilt to be 5× faster.",
+    description:
+      "Free, open-source download manager with the classic IDM layout. Every connection at once, crash-safe resume, torrents, web video capture, browser integration, and 87 languages.",
+    website: "https://tdm.itsmadhav.in",
+    github: "https://github.com/jcksprwx/Tiya-Download-Manager",
+    repo: "jcksprwx/Tiya-Download-Manager",
+    accent: "#2563eb",
+    accent2: "#10b981",
+    platforms: ["Windows", "Linux", "macOS"],
+    stack: ["Native", "Open Source", "87 Languages"],
+    highlights: [
+      "5× faster multi-connection engine",
+      "Crash-safe resume & torrents",
+      "Browser extension & video grabber"
+    ],
+    icon: "download"
+  },
+  {
+    id: "tiyamusic",
+    name: "TiyaMusic",
+    shortName: "Music",
+    category: "Media",
+    status: "Active",
+    tagline: "Your Music. Your World. Zero Electron.",
+    description:
+      "A fast, lightweight, native YouTube Music desktop client for Windows written in Rust with egui and rodio. Word-by-word synced lyrics, romanization, 30 themes, and Discord Rich Presence.",
+    website: "https://tiyamusic.itsmadhav.in",
+    github: "https://github.com/jcksprwx/TiyaMusic",
+    repo: "jcksprwx/TiyaMusic",
+    accent: "#ff2433",
+    accent2: "#ffb347",
+    platforms: ["Windows"],
+    stack: ["Rust", "egui", "rodio"],
+    highlights: [
+      "Word-by-word synced & romanized lyrics",
+      "30 built-in themes & 256 kbps audio",
+      "Listen together & Spotify transfer"
+    ],
+    icon: "music"
+  },
+  {
+    id: "tiyatube",
+    name: "TiyaTube",
+    shortName: "Tube",
+    category: "Media",
+    status: "Active",
+    tagline: "Watch YouTube & local media, natively.",
+    description:
+      "A fast, open-source Windows 10/11 YouTube and local media client built in Rust + GPUI + libmpv. Zero ads, SponsorBlock, DeArrow, Return YouTube Dislike, and multi-window playback.",
+    website: "https://tiyatube.itsmadhav.in",
+    github: "https://github.com/jcksprwx/TiyaTube",
+    repo: "jcksprwx/TiyaTube",
+    accent: "#ff0033",
+    accent2: "#7a3cf5",
+    platforms: ["Windows 10/11"],
+    stack: ["Rust", "GPUI", "libmpv"],
+    highlights: [
+      "Zero ads + SponsorBlock & DeArrow",
+      "Local media library & 50 shortcuts",
+      "GPU-accelerated multi-window playback"
+    ],
+    icon: "play"
+  }
+];
