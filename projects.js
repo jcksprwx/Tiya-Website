@@ -26,7 +26,7 @@ window.TIYA_PROJECTS = [
     tagline: "The download manager you already know, rebuilt to be 5× faster.",
     description:
       "Free, open-source download manager with the classic IDM layout. Every connection at once, crash-safe resume, torrents, web video capture, browser integration, and 87 languages.",
-    website: "https://tdm.itsmadhav.in",
+    website: "https://tdm.pages.dev",
     github: "https://github.com/jcksprwx/Tiya-Download-Manager",
     repo: "jcksprwx/Tiya-Download-Manager",
     accent: "#2563eb",
@@ -49,7 +49,7 @@ window.TIYA_PROJECTS = [
     tagline: "Your Music. Your World. Zero Electron.",
     description:
       "A fast, lightweight, native YouTube Music desktop client for Windows written in Rust with egui and rodio. Word-by-word synced lyrics, romanization, 30 themes, and Discord Rich Presence.",
-    website: "https://tiyamusic.itsmadhav.in",
+    website: "https://tiyamusic.pages.dev",
     github: "https://github.com/jcksprwx/TiyaMusic",
     repo: "jcksprwx/TiyaMusic",
     accent: "#ff2433",
@@ -72,7 +72,7 @@ window.TIYA_PROJECTS = [
     tagline: "Watch YouTube & local media, natively.",
     description:
       "A fast, open-source Windows 10/11 YouTube and local media client built in Rust + GPUI + libmpv. Zero ads, SponsorBlock, DeArrow, Return YouTube Dislike, and multi-window playback.",
-    website: "https://tiyatube.itsmadhav.in",
+    website: "https://tiyatube.pages.dev",
     github: "https://github.com/jcksprwx/TiyaTube",
     repo: "jcksprwx/TiyaTube",
     accent: "#ff0033",

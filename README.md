@@ -2,9 +2,9 @@
 
 A unified, zero-build, animated hub for the Tiya open-source desktop software ecosystem:
 
-- **Tiya Download Manager** — [tdm.itsmadhav.in](https://tdm.itsmadhav.in)
-- **TiyaMusic** — [tiyamusic.itsmadhav.in](https://tiyamusic.itsmadhav.in)
-- **TiyaTube** — [tiyatube.itsmadhav.in](https://tiyatube.itsmadhav.in)
+- **Tiya Download Manager** — [tdm.pages.dev](https://tdm.pages.dev)
+- **TiyaMusic** — [tiyamusic.pages.dev](https://tiyamusic.pages.dev)
+- **TiyaTube** — [tiyatube.pages.dev](https://tiyatube.pages.dev)
 
 ## Adding a Future Project
 
