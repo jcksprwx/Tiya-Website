@@ -271,99 +271,136 @@
     applyCachedGitHubStats();
   }
 
-  /* ---------- Hero Interactive Particle Canvas ---------- */
-  function initHeroCanvas() {
-    const canvas = document.getElementById("hero-canvas");
+  /* ---------- Full-Viewport Interactive Constellation Canvas ---------- */
+  function initBgParticles() {
+    const canvas = document.getElementById("bg-particles");
     if (!canvas || reducedMotion) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let width = 0;
-    let height = 0;
+    const palette = [
+      [255, 59, 99],   // crimson
+      [168, 117, 255], // violet
+      [56, 189, 248],  // cyan-blue
+      [16, 185, 129],  // emerald
+      [246, 246, 252]  // starlight
+    ];
+
+    let w = 0;
+    let h = 0;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const pointer = { x: -9999, y: -9999 };
-    const particles = [];
-    const COUNT = 44;
+    let raf = 0;
+    let mx = -9999;
+    let my = -9999;
+    let activePointer = false;
+    let particles = [];
+
+    function makeParticles() {
+      const count = Math.min(95, Math.max(45, Math.round((w || 1200) / 16)));
+      particles = Array.from({ length: count }, (_, i) => ({
+        x: Math.random() * (w || 1200),
+        y: Math.random() * (h || 800),
+        r: 1.4 + Math.random() * 1.6,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: (Math.random() - 0.5) * 0.55,
+        alpha: 0.55 + Math.random() * 0.35,
+        rgb: palette[i % palette.length]
+      }));
+    }
 
     function resize() {
-      width = canvas.clientWidth;
-      height = canvas.clientHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!particles.length) makeParticles();
     }
 
-    function seed() {
-      particles.length = 0;
-      for (let i = 0; i < COUNT; i++) {
-        particles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: (Math.random() - 0.5) * 0.35,
-          r: Math.random() * 1.6 + 0.8
-        });
+    const LINK_DIST = 145;
+    const GRAB_DIST = 180;
+
+    function draw() {
+      if (document.hidden) {
+        raf = 0;
+        return;
       }
-    }
-
-    function tick() {
-      ctx.clearRect(0, 0, width, height);
+      ctx.clearRect(0, 0, w, h);
 
       for (let i = 0; i < particles.length; i++) {
-        const a = particles[i];
-        a.x += a.vx;
-        a.y += a.vy;
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
 
-        if (a.x < 0 || a.x > width) a.vx *= -1;
-        if (a.y < 0 || a.y > height) a.vy *= -1;
-
-        const dxP = pointer.x - a.x;
-        const dyP = pointer.y - a.y;
-        const distP = Math.hypot(dxP, dyP);
-        if (distP < 140 && distP > 1) {
-          a.x -= (dxP / distP) * 0.35;
-          a.y -= (dyP / distP) * 0.35;
-        }
-
-        ctx.beginPath();
-        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.36)";
-        ctx.fill();
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        p.x = Math.max(0, Math.min(w, p.x));
+        p.y = Math.max(0, Math.min(h, p.y));
 
         for (let j = i + 1; j < particles.length; j++) {
-          const b = particles[j];
-          const dist = Math.hypot(a.x - b.x, a.y - b.y);
-          if (dist < 130) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < LINK_DIST) {
+            const lineAlpha = (1 - dist / LINK_DIST) * 0.24;
             ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(168, 117, 255, ${(1 - dist / 130) * 0.16})`;
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(${p.rgb[0]}, ${p.rgb[1]}, ${p.rgb[2]}, ${lineAlpha})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
         }
+
+        if (activePointer) {
+          const dxP = mx - p.x;
+          const dyP = my - p.y;
+          const distP = Math.hypot(dxP, dyP);
+          if (distP < GRAB_DIST) {
+            const grabAlpha = (1 - distP / GRAB_DIST) * 0.42;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mx, my);
+            ctx.strokeStyle = `rgba(168, 117, 255, ${grabAlpha})`;
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${p.rgb[0]}, ${p.rgb[1]}, ${p.rgb[2]}, ${p.alpha})`;
+        ctx.fill();
       }
 
-      requestAnimationFrame(tick);
+      raf = requestAnimationFrame(draw);
     }
 
-    window.addEventListener("resize", () => {
-      resize();
-      seed();
-    });
-    canvas.parentElement.addEventListener("pointermove", (e) => {
-      const rect = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
-    });
-    canvas.parentElement.addEventListener("pointerleave", () => {
-      pointer.x = -9999;
-      pointer.y = -9999;
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        activePointer = true;
+      },
+      { passive: true }
+    );
+    window.addEventListener(
+      "pointerleave",
+      () => {
+        activePointer = false;
+      },
+      { passive: true }
+    );
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !raf) raf = requestAnimationFrame(draw);
     });
 
-    resize();
-    seed();
-    requestAnimationFrame(tick);
+    raf = requestAnimationFrame(draw);
   }
 
   /* ---------- Init ---------- */
@@ -371,6 +408,6 @@
   renderProjects();
   renderFooterLinks();
   observeReveals();
-  initHeroCanvas();
+  initBgParticles();
   fetchGitHubStats();
 })();
