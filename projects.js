@@ -85,5 +85,28 @@ window.TIYA_PROJECTS = [
       "GPU-accelerated multi-window playback"
     ],
     icon: "play"
+  },
+  {
+    id: "tiyaphotos",
+    name: "Tiya Photos",
+    shortName: "Photos",
+    category: "Media",
+    status: "Active",
+    tagline: "Your photos. Your memories. Your world.",
+    description:
+      "A blazing-fast, 100% pure Rust photo viewer, 50,000+ photo gallery, and nondestructive editor for Windows 10 & 11. Borderless frosted dark-blur viewer with 18+ image & camera RAW formats.",
+    website: "https://tiyaphotos.pages.dev",
+    github: "https://github.com/jcksprwx/TiyaPhotos",
+    repo: "jcksprwx/TiyaPhotos",
+    accent: "#06b6d4",
+    accent2: "#8b5cf6",
+    platforms: ["Windows 10/11"],
+    stack: ["Rust", "Pure Native", "RAW Support"],
+    highlights: [
+      "Borderless Picasa-style frosted viewer",
+      "50,000+ photo virtualized gallery",
+      "18+ formats, camera RAW & nondestructive edit"
+    ],
+    icon: "photo"
   }
 ];
