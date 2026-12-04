@@ -38,7 +38,8 @@ window.TIYA_PROJECTS = [
       "Crash-safe resume & torrents",
       "Browser extension & video grabber"
     ],
-    icon: "download"
+    icon: "download",
+    iconImg: "icons/tdm.webp"
   },
   {
     id: "tiyamusic",
@@ -61,7 +62,8 @@ window.TIYA_PROJECTS = [
       "30 built-in themes & 256 kbps audio",
       "Listen together & Spotify transfer"
     ],
-    icon: "music"
+    icon: "music",
+    iconImg: "icons/tiyamusic.png"
   },
   {
     id: "tiyatube",
@@ -84,7 +86,8 @@ window.TIYA_PROJECTS = [
       "Local media library & 50 shortcuts",
       "GPU-accelerated multi-window playback"
     ],
-    icon: "play"
+    icon: "play",
+    iconImg: "icons/tiyatube.png"
   },
   {
     id: "tiyaphotos",
@@ -107,6 +110,7 @@ window.TIYA_PROJECTS = [
       "50,000+ photo virtualized gallery",
       "18+ formats, camera RAW & nondestructive edit"
     ],
-    icon: "photo"
+    icon: "photo",
+    iconImg: "icons/tiyaphotos.png"
   }
 ];

@@ -79,10 +79,14 @@
 
     const tags = [...(p.platforms || []), ...(p.stack || [])];
 
+    const iconHtml = p.iconImg
+      ? `<img src="${p.iconImg}" alt="${p.name} icon" width="40" height="40" loading="lazy">`
+      : ICONS[p.icon] || ICONS.play;
+
     card.innerHTML = `
       <div class="project-card__top">
-        <div class="project-card__icon" aria-hidden="true">
-          ${ICONS[p.icon] || ICONS.play}
+        <div class="project-card__icon ${p.iconImg ? "project-card__icon--img" : ""}" aria-hidden="true">
+          ${iconHtml}
         </div>
         <div class="project-card__meta">
           <span class="badge badge--live">${p.status || "Active"}</span>
