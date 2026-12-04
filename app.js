@@ -91,6 +91,7 @@
         <div class="project-card__meta">
           <span class="badge badge--live">${p.status || "Active"}</span>
           <span class="badge" data-release="${p.repo || ""}">Latest</span>
+          <a class="badge badge--beta" data-beta="${p.repo || ""}" href="${p.github}/releases" target="_blank" rel="noopener" hidden></a>
           <span class="badge" data-stars="${p.repo || ""}">★ —</span>
         </div>
       </div>
@@ -228,6 +229,13 @@
           .querySelectorAll(`[data-release="${p.repo}"]`)
           .forEach((el) => (el.textContent = data.tag));
       }
+      if (data.betaTag) {
+        document.querySelectorAll(`[data-beta="${p.repo}"]`).forEach((el) => {
+          el.textContent = data.betaTag;
+          if (data.betaUrl) el.href = data.betaUrl;
+          el.hidden = false;
+        });
+      }
     });
 
     if (hasAny) {
@@ -239,7 +247,7 @@
   }
 
   async function fetchGitHubStats() {
-    const cacheKey = "tiya_gh_stats_v1";
+    const cacheKey = "tiya_gh_stats_v2";
     try {
       const saved = sessionStorage.getItem(cacheKey);
       if (saved) {
@@ -256,15 +264,23 @@
         try {
           const [repoRes, relRes] = await Promise.all([
             fetch(`https://api.github.com/repos/${p.repo}`),
-            fetch(`https://api.github.com/repos/${p.repo}/releases/latest`)
+            fetch(`https://api.github.com/repos/${p.repo}/releases?per_page=10`)
           ]);
           if (repoRes.ok) {
             const repoJson = await repoRes.json();
             ghCache[p.repo].stars = repoJson.stargazers_count;
           }
           if (relRes.ok) {
-            const relJson = await relRes.json();
-            ghCache[p.repo].tag = relJson.tag_name;
+            const releases = await relRes.json();
+            if (Array.isArray(releases)) {
+              const stable = releases.find((r) => !r.draft && !r.prerelease);
+              const beta = releases.find((r) => !r.draft && r.prerelease);
+              if (stable) ghCache[p.repo].tag = stable.tag_name;
+              if (beta) {
+                ghCache[p.repo].betaTag = beta.tag_name;
+                ghCache[p.repo].betaUrl = beta.html_url;
+              }
+            }
           }
         } catch (_) {}
       })
