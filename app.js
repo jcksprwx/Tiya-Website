@@ -35,9 +35,17 @@
     github: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.84 1.18 3.1 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>`
   };
 
-  /* ---------- Sticky Nav ---------- */
+  /* ---------- Sticky Nav & Scroll Progress ---------- */
   const nav = document.getElementById("nav");
-  const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 18);
+  const scrollProgress = document.getElementById("scroll-progress");
+  const onScroll = () => {
+    nav.classList.toggle("is-scrolled", window.scrollY > 18);
+    if (scrollProgress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      scrollProgress.style.transform = `scaleX(${pct})`;
+    }
+  };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
@@ -124,8 +132,20 @@
 
     card.addEventListener("pointermove", (e) => {
       const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty("--mx", `${x}px`);
+      card.style.setProperty("--my", `${y}px`);
+      if (!reducedMotion) {
+        const rx = ((y / rect.height) - 0.5) * -6;
+        const ry = ((x / rect.width) - 0.5) * 6;
+        card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+        card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+      }
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
     });
 
     return card;
@@ -208,6 +228,22 @@
     return String(n);
   }
 
+  function animateValue(el, target) {
+    if (!el || reducedMotion || target <= 0) {
+      if (el) el.textContent = formatCount(target);
+      return;
+    }
+    const start = performance.now();
+    const duration = 700;
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = formatCount(Math.round(target * eased));
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
   function applyCachedGitHubStats() {
     let totalStars = 0;
     let hasAny = false;
@@ -243,7 +279,7 @@
       const totalEl = document.getElementById("total-stars");
       const statStars = document.getElementById("stat-stars");
       if (totalEl) totalEl.textContent = `★ ${formatCount(totalStars)}`;
-      if (statStars) statStars.textContent = formatCount(totalStars);
+      if (statStars) animateValue(statStars, totalStars);
     }
   }
 

@@ -169,6 +169,15 @@ body.is-loading {
   z-index: 1; pointer-events: none;
 }
 
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 2.5px; width: 100%;
+  z-index: 100; pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--red), var(--violet-2), #38bdf8, var(--emerald));
+  box-shadow: 0 0 12px rgba(168, 117, 255, 0.7);
+}
+
 main, .footer { position: relative; z-index: 2; }
 
 .aurora-orb {
@@ -241,6 +250,13 @@ main, .footer { position: relative; z-index: 2; }
   text-decoration: none; font-family: var(--display);
   font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em;
 }
+.nav__brand img {
+  transition: transform 0.35s var(--ease), filter 0.35s var(--ease);
+}
+.nav__brand:hover img {
+  transform: rotate(-8deg) scale(1.1);
+  filter: drop-shadow(0 0 12px rgba(168, 117, 255, 0.6));
+}
 .nav__brand b {
   font-weight: 800;
   background: linear-gradient(135deg, var(--red-2), var(--violet-2));
@@ -293,13 +309,25 @@ main, .footer { position: relative; z-index: 2; }
 .btn--lg { padding: 13px 24px; font-size: 0.96rem; }
 
 .btn--accent {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(135deg, var(--red), var(--violet));
   color: #fff;
   box-shadow: 0 8px 28px -6px rgba(122, 60, 245, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
+.btn--accent::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.32) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.65s var(--ease);
+}
 .btn--accent:hover {
   transform: translateY(-2px);
   box-shadow: 0 14px 36px -6px rgba(255, 0, 51, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.btn--accent:hover::after {
+  transform: translateX(120%);
 }
 .btn--ghost {
   background: var(--surface); border-color: var(--line-2); color: var(--ink);
@@ -467,6 +495,8 @@ main, .footer { position: relative; z-index: 2; }
   --card-accent-2: var(--red);
   --mx: 50%;
   --my: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
   position: relative;
   display: flex; flex-direction: column;
   padding: 26px;
@@ -474,6 +504,7 @@ main, .footer { position: relative; z-index: 2; }
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
   border: 1px solid var(--line);
   overflow: hidden;
+  transform-style: preserve-3d;
   transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
 
@@ -500,9 +531,12 @@ main, .footer { position: relative; z-index: 2; }
 }
 
 .project-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.75);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8), 0 0 32px -14px color-mix(in srgb, var(--card-accent) 45%, transparent);
+}
+.project-card:hover .project-card__icon {
+  transform: scale(1.08) translateY(-2px);
 }
 .project-card:hover::before { opacity: 1; }
 .project-card:hover::after { opacity: 0.85; }
@@ -519,6 +553,7 @@ main, .footer { position: relative; z-index: 2; }
   border: 1px solid color-mix(in srgb, var(--card-accent) 40%, transparent);
   color: #fff;
   box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--card-accent) 60%, transparent);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
 .project-card__icon--img {
   padding: 4px;
@@ -661,11 +696,22 @@ main, .footer { position: relative; z-index: 2; }
 }
 
 .bento-card {
+  position: relative;
   padding: 26px; border-radius: var(--radius);
   background: var(--surface); border: 1px solid var(--line);
-  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
+  transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
-.bento-card:hover { transform: translateY(-4px); border-color: var(--line-2); }
+.bento-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--line-2);
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+}
+.bento-card__icon {
+  transition: transform 0.35s var(--ease);
+}
+.bento-card:hover .bento-card__icon {
+  transform: scale(1.1) rotate(-4deg);
+}
 .bento-card h3 {
   margin: 16px 0 8px;
   font-family: var(--display); font-size: 1.2rem; font-weight: 700;
