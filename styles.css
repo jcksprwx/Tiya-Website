@@ -544,6 +544,15 @@ main, .footer { position: relative; z-index: 2; }
   background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line);
   color: var(--ink-2);
 }
+.badge--link {
+  text-decoration: none;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.badge--link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--line-2);
+  color: var(--ink);
+}
 .badge--live {
   color: var(--emerald);
   border-color: rgba(16, 185, 129, 0.3);

@@ -90,7 +90,7 @@
         </div>
         <div class="project-card__meta">
           <span class="badge badge--live">${p.status || "Active"}</span>
-          <span class="badge" data-release="${p.repo || ""}">Latest</span>
+          <a class="badge badge--link" data-release="${p.repo || ""}" href="${p.github}/releases/latest" target="_blank" rel="noopener">Latest</a>
           <a class="badge badge--beta" data-beta="${p.repo || ""}" href="${p.github}/releases" target="_blank" rel="noopener" hidden></a>
           <span class="badge" data-stars="${p.repo || ""}">★ —</span>
         </div>
@@ -225,9 +225,10 @@
           .forEach((el) => (el.textContent = `★ ${formatCount(data.stars)}`));
       }
       if (data.tag) {
-        document
-          .querySelectorAll(`[data-release="${p.repo}"]`)
-          .forEach((el) => (el.textContent = data.tag));
+        document.querySelectorAll(`[data-release="${p.repo}"]`).forEach((el) => {
+          el.textContent = data.tag;
+          if (data.tagUrl) el.href = data.tagUrl;
+        });
       }
       if (data.betaTag) {
         document.querySelectorAll(`[data-beta="${p.repo}"]`).forEach((el) => {
@@ -247,7 +248,7 @@
   }
 
   async function fetchGitHubStats() {
-    const cacheKey = "tiya_gh_stats_v2";
+    const cacheKey = "tiya_gh_stats_v3";
     try {
       const saved = sessionStorage.getItem(cacheKey);
       if (saved) {
@@ -275,7 +276,10 @@
             if (Array.isArray(releases)) {
               const stable = releases.find((r) => !r.draft && !r.prerelease);
               const beta = releases.find((r) => !r.draft && r.prerelease);
-              if (stable) ghCache[p.repo].tag = stable.tag_name;
+              if (stable) {
+                ghCache[p.repo].tag = stable.tag_name;
+                ghCache[p.repo].tagUrl = stable.html_url;
+              }
               if (beta) {
                 ghCache[p.repo].betaTag = beta.tag_name;
                 ghCache[p.repo].betaUrl = beta.html_url;
