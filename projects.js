@@ -112,5 +112,29 @@ window.TIYA_PROJECTS = [
     ],
     icon: "photo",
     iconImg: "icons/tiyaphotos.png"
+  },
+  {
+    id: "tiyatv",
+    name: "Tiya TV",
+    shortName: "TV",
+    category: "Media",
+    status: "Active",
+    tagline: "Live IPTV streaming, reimagined.",
+    description:
+      "Live IPTV streaming platform with fast channel discovery, electronic program guide (EPG), and adaptive HLS playback right in your browser.",
+    website: "https://tiyatv.pages.dev",
+    github: "https://github.com/jcksprwx/TiyaTV",
+    repo: "jcksprwx/TiyaTV",
+    accent: "#a855f7",
+    accent2: "#ec4899",
+    platforms: ["Web"],
+    stack: ["IPTV", "EPG", "HLS"],
+    highlights: [
+      "Fast live channel discovery",
+      "Electronic Program Guide (EPG)",
+      "Adaptive HLS streaming playback"
+    ],
+    icon: "play",
+    iconImg: "icons/tiyatv.png"
   }
 ];
