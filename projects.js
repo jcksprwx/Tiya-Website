@@ -136,5 +136,29 @@ window.TIYA_PROJECTS = [
     ],
     icon: "play",
     iconImg: "icons/tiyatv.png"
+  },
+  {
+    id: "tiyaradio",
+    name: "Tiya Radio",
+    shortName: "Radio",
+    category: "Media",
+    status: "Active",
+    tagline: "The World Is Playing. Tune In.",
+    description:
+      "Explore live internet radio stations across the globe with an interactive 3D Earth, instant search, and high-reliability streaming right in your browser.",
+    website: "https://tiyaradio.pages.dev",
+    github: "https://github.com/jcksprwx/TiyaRadio",
+    repo: "jcksprwx/TiyaRadio",
+    accent: "#38bdf8",
+    accent2: "#10b981",
+    platforms: ["Web"],
+    stack: ["3D Globe", "Live Radio", "Streaming"],
+    highlights: [
+      "Interactive 3D Earth station discovery",
+      "Instant global radio search",
+      "High-reliability live audio streaming"
+    ],
+    icon: "music",
+    iconImg: "icons/tiyaradio.png"
   }
 ];

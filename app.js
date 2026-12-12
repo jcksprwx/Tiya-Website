@@ -284,7 +284,7 @@
   }
 
   async function fetchGitHubStats() {
-    const cacheKey = "tiya_gh_stats_v4";
+    const cacheKey = "tiya_gh_stats_v5";
     try {
       const saved = sessionStorage.getItem(cacheKey);
       if (saved) {
