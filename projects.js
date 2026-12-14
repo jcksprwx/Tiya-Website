@@ -160,5 +160,29 @@ window.TIYA_PROJECTS = [
     ],
     icon: "music",
     iconImg: "icons/tiyaradio.png"
+  },
+  {
+    id: "tiyabg",
+    name: "Tiya BG Remover",
+    shortName: "BG Remover",
+    category: "Utilities",
+    status: "Active",
+    tagline: "Remove backgrounds. Keep what matters.",
+    description:
+      "Free AI background remover that runs locally in your browser via WebGPU & WebAssembly. Refine edges, replace backgrounds, and export transparent PNGs with zero uploads.",
+    website: "https://tiyabg.pages.dev",
+    github: "https://github.com/jcksprwx/Tiya-BG-Remover",
+    repo: "jcksprwx/Tiya-BG-Remover",
+    accent: "#6366f1",
+    accent2: "#ec4899",
+    platforms: ["Web"],
+    stack: ["WebGPU", "WebAssembly", "Local AI"],
+    highlights: [
+      "100% browser-side AI, zero image uploads",
+      "Edge refinement & batch processing",
+      "Transparent PNG & custom backgrounds"
+    ],
+    icon: "photo",
+    iconImg: "icons/tiyabg.svg"
   }
 ];

@@ -269,6 +269,11 @@
         document.querySelectorAll(`[data-release="${p.repo}"]`).forEach((el) => {
           el.textContent = data.tag;
           if (data.tagUrl) el.href = data.tagUrl;
+          el.hidden = false;
+        });
+      } else if (data.noRelease) {
+        document.querySelectorAll(`[data-release="${p.repo}"]`).forEach((el) => {
+          el.hidden = true;
         });
       }
       if (data.betaTag) {
@@ -289,7 +294,7 @@
   }
 
   async function fetchGitHubStats() {
-    const cacheKey = "tiya_gh_stats_v5";
+    const cacheKey = "tiya_gh_stats_v6";
     try {
       const saved = sessionStorage.getItem(cacheKey);
       if (saved) {
@@ -320,6 +325,8 @@
               if (stable) {
                 ghCache[p.repo].tag = stable.tag_name;
                 ghCache[p.repo].tagUrl = stable.html_url;
+              } else {
+                ghCache[p.repo].noRelease = true;
               }
               if (beta) {
                 ghCache[p.repo].betaTag = beta.tag_name;
