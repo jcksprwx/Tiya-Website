@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About — Tiya's Garden</title>
+  <meta name="description" content="Learn about Tiya's Garden by Rituraj: why we build fast, native, zero-bloat open-source desktop and web applications.">
+  <meta name="author" content="Rituraj">
+  <meta name="theme-color" content="#050508">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://tiya.pages.dev/about.html">
+
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="apple-touch-icon" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css?v=14">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-aurora" aria-hidden="true">
+    <div class="aurora-orb aurora-orb--1"></div>
+    <div class="aurora-orb aurora-orb--2"></div>
+    <div class="aurora-orb aurora-orb--3"></div>
+  </div>
+  <canvas class="bg-particles" id="bg-particles" aria-hidden="true"></canvas>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="index.html" aria-label="Tiya's Garden home">
+      <img src="logo.svg" alt="" width="28" height="28">
+      <span>Tiya's <b>Garden</b></span>
+    </a>
+
+    <nav class="nav__links" aria-label="Sections">
+      <a href="index.html#projects">Projects</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a class="gh-pill" href="https://github.com/jcksprwx" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.84 1.18 3.1 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+        </svg>
+        <span class="gh-pill__label">@jcksprwx</span>
+        <span class="gh-pill__count" id="total-stars">—</span>
+      </a>
+      <a class="btn btn--sm btn--accent" href="index.html#projects">Explore Apps</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="page-hero__inner reveal">
+        <span class="eyebrow">About</span>
+        <h1 class="page-hero__title">Software crafted <span class="text-gradient">with care.</span></h1>
+        <p class="page-hero__sub">
+          Tiya's Garden is an independent open-source software suite created by Rituraj — focused on native speed, clean design, and respecting the people who use it.
+        </p>
+      </div>
+    </section>
+
+    <section class="prose-section">
+      <div class="container container--narrow">
+        <article class="prose-card reveal">
+          <h2>Why Tiya's Garden exists</h2>
+          <p>
+            Modern desktop and media apps have grown heavier, noisier, and full of tracking or subscriptions for basic features. Tiya's Garden started with a simple idea: build the everyday tools we wish existed — fast, native, respectful of your hardware, and completely open source.
+          </p>
+
+          <div class="about-highlights">
+            <div class="about-stat">
+              <strong>Native First</strong>
+              <span>Built with Rust, GPUI, egui, and libmpv instead of heavy browser wrappers.</span>
+            </div>
+            <div class="about-stat">
+              <strong>100% Open Source</strong>
+              <span>Every project's source code and releases live openly on GitHub.</span>
+            </div>
+            <div class="about-stat">
+              <strong>Zero Bloat</strong>
+              <span>No ads, no telemetry, and no dark patterns — your data stays yours.</span>
+            </div>
+          </div>
+
+          <h2>What's in the suite</h2>
+          <ul>
+            <li><strong><a href="https://tdm.pages.dev" target="_blank" rel="noopener">Tiya Download Manager</a></strong> — Multi-connection download manager with crash-safe resume, torrents, and browser integration.</li>
+            <li><strong><a href="https://tiyamusic.pages.dev" target="_blank" rel="noopener">TiyaMusic</a></strong> — Native Rust YouTube Music desktop player with word-by-word synced lyrics and 30 themes.</li>
+            <li><strong><a href="https://tiyatube.pages.dev" target="_blank" rel="noopener">TiyaTube</a></strong> — Native Windows YouTube &amp; local media client with SponsorBlock, DeArrow, and multi-window playback.</li>
+            <li><strong><a href="https://tiyaphotos.pages.dev" target="_blank" rel="noopener">Tiya Photos</a></strong> — Pure Rust photo viewer, 50,000+ virtualized gallery, and nondestructive editor with RAW support.</li>
+            <li><strong><a href="https://tiyatv.pages.dev" target="_blank" rel="noopener">Tiya TV</a></strong> — Live IPTV streaming web platform with fast channel discovery, EPG, and adaptive HLS playback.</li>
+            <li><strong><a href="https://tiyaradio.pages.dev" target="_blank" rel="noopener">Tiya Radio</a></strong> — Global live internet radio discovery by country, genre, and nearby stations.</li>
+          </ul>
+
+          <h2>Get in touch</h2>
+          <p>
+            Have feedback, bug reports, or ideas for new tools? Reach out or open an issue on GitHub at
+            <a href="https://github.com/jcksprwx" target="_blank" rel="noopener">github.com/jcksprwx</a>.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img src="logo.svg" alt="" width="24" height="24">
+        <span><strong>Tiya's Garden</strong> · Built by Rituraj</span>
+      </div>
+      <div class="footer__links" id="footer-links"></div>
+    </div>
+  </footer>
+
+  <script src="projects.js?v=14"></script>
+  <script src="app.js?v=14"></script>
+</body>
+</html>

@@ -61,6 +61,7 @@
   let activeCategory = "All";
 
   function renderFilters() {
+    if (!filterBar) return;
     filterBar.innerHTML = "";
     categories.forEach((cat) => {
       const btn = document.createElement("button");
@@ -170,6 +171,7 @@
   }
 
   function renderProjects() {
+    if (!grid) return;
     grid.innerHTML = "";
     const filtered =
       activeCategory === "All"
@@ -193,6 +195,9 @@
             `<a href="${p.website}" target="_blank" rel="noopener">${p.shortName || p.name}</a>`
         )
         .join("") +
+      `<a href="about.html">About</a>` +
+      `<a href="privacy.html">Privacy</a>` +
+      `<a href="terms.html">Terms</a>` +
       `<a href="https://github.com/jcksprwx" target="_blank" rel="noopener">GitHub</a>`;
   }
 
