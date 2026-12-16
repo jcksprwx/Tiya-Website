@@ -476,11 +476,84 @@
     raf = requestAnimationFrame(draw);
   }
 
+  /* ---------- Custom Trailing Ring + Dot Cursor ---------- */
+  function initCustomCursor() {
+    if (reducedMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    const ringEl = document.createElement("div");
+    ringEl.className = "cursor-ring";
+    ringEl.setAttribute("aria-hidden", "true");
+
+    const dot = document.createElement("div");
+    dot.className = "cursor-dot";
+    dot.setAttribute("aria-hidden", "true");
+
+    document.body.appendChild(ringEl);
+    document.body.appendChild(dot);
+    document.documentElement.classList.add("fx-cursor");
+
+    let mx = -100;
+    let my = -100;
+    let rx = -100;
+    let ry = -100;
+    let scale = 1;
+    let tScale = 1;
+    let shown = false;
+    let hovering = false;
+    let pressed = false;
+
+    document.addEventListener("pointermove", (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      if (!shown) {
+        shown = true;
+        rx = mx;
+        ry = my;
+        dot.style.opacity = "1";
+        ringEl.style.opacity = "1";
+      }
+      dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
+    });
+
+    document.addEventListener("pointerover", (e) => {
+      hovering = !!e.target.closest("a, button, summary");
+      if (!pressed) tScale = hovering ? 1.7 : 1;
+    });
+
+    document.addEventListener("pointerdown", () => {
+      pressed = true;
+      tScale = 0.8;
+    });
+
+    document.addEventListener("pointerup", () => {
+      pressed = false;
+      tScale = hovering ? 1.7 : 1;
+    });
+
+    document.documentElement.addEventListener("pointerleave", () => {
+      shown = false;
+      dot.style.opacity = "0";
+      ringEl.style.opacity = "0";
+    });
+
+    (function cursorLoop() {
+      if (!document.hidden) {
+        rx += (mx - rx) * 0.16;
+        ry += (my - ry) * 0.16;
+        scale += (tScale - scale) * 0.22;
+        ringEl.style.transform = `translate3d(${rx}px,${ry}px,0) scale(${scale.toFixed(3)})`;
+        ringEl.style.background = scale > 1.3 ? "rgba(168, 117, 255, 0.12)" : "transparent";
+      }
+      requestAnimationFrame(cursorLoop);
+    })();
+  }
+
   /* ---------- Init ---------- */
   renderFilters();
   renderProjects();
   renderFooterLinks();
   observeReveals();
   initBgParticles();
+  initCustomCursor();
   fetchGitHubStats();
 })();

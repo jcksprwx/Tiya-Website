@@ -59,6 +59,30 @@ code {
 }
 .skip:focus { top: 12px; }
 
+/* ---------- Custom Cursor (Fine Pointer Only) ---------- */
+.cursor-dot, .cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 10000;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.cursor-dot {
+  width: 6px; height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--red-2);
+  box-shadow: 0 0 10px rgba(255, 59, 99, 0.75);
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1.5px solid rgba(168, 117, 255, 0.7);
+  transition: opacity 0.3s ease;
+}
+html.fx-cursor, html.fx-cursor * { cursor: none !important; }
+
 /* ---------- Logo Preloader ---------- */
 body.is-loading {
   overflow: hidden;
