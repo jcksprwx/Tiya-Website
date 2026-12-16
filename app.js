@@ -476,9 +476,14 @@
     raf = requestAnimationFrame(draw);
   }
 
-  /* ---------- Custom Trailing Ring + Dot Cursor ---------- */
+  /* ---------- Custom Trailing Ring + Dot Cursor + Live Firework Sparks ---------- */
   function initCustomCursor() {
     if (reducedMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    const sparkCanvas = document.createElement("canvas");
+    sparkCanvas.className = "cursor-sparks";
+    sparkCanvas.setAttribute("aria-hidden", "true");
+    const sCtx = sparkCanvas.getContext("2d");
 
     const ringEl = document.createElement("div");
     ringEl.className = "cursor-ring";
@@ -488,14 +493,65 @@
     dot.className = "cursor-dot";
     dot.setAttribute("aria-hidden", "true");
 
+    document.body.appendChild(sparkCanvas);
     document.body.appendChild(ringEl);
     document.body.appendChild(dot);
     document.documentElement.classList.add("fx-cursor");
+
+    const sparkColors = [
+      [255, 59, 99],   // crimson
+      [168, 117, 255], // violet
+      [56, 189, 248],  // cyan
+      [16, 185, 129],  // emerald
+      [255, 179, 71],  // amber
+      [255, 255, 255]  // white star
+    ];
+    const sparks = [];
+    let sw = 0;
+    let sh = 0;
+    let sdpr = 1;
+
+    function resizeSparks() {
+      if (!sCtx) return;
+      sdpr = Math.min(window.devicePixelRatio || 1, 2);
+      sw = window.innerWidth;
+      sh = window.innerHeight;
+      sparkCanvas.width = Math.round(sw * sdpr);
+      sparkCanvas.height = Math.round(sh * sdpr);
+      sCtx.setTransform(sdpr, 0, 0, sdpr, 0, 0);
+    }
+    resizeSparks();
+    window.addEventListener("resize", resizeSparks, { passive: true });
+
+    function spawnSparks(x, y, count, speedMin, speedMax, radiusOffset) {
+      if (!sCtx) return;
+      for (let i = 0; i < count; i++) {
+        if (sparks.length >= 160) sparks.shift();
+        const angle = Math.random() * Math.PI * 2;
+        const speed = speedMin + Math.random() * (speedMax - speedMin);
+        const startX = x + Math.cos(angle) * radiusOffset;
+        const startY = y + Math.sin(angle) * radiusOffset;
+        sparks.push({
+          x: startX,
+          y: startY,
+          px: startX,
+          py: startY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.022 + Math.random() * 0.025,
+          size: 1.1 + Math.random() * 1.6,
+          rgb: sparkColors[Math.floor(Math.random() * sparkColors.length)]
+        });
+      }
+    }
 
     let mx = -100;
     let my = -100;
     let rx = -100;
     let ry = -100;
+    let lastSparkX = -100;
+    let lastSparkY = -100;
     let scale = 1;
     let tScale = 1;
     let shown = false;
@@ -509,10 +565,19 @@
         shown = true;
         rx = mx;
         ry = my;
+        lastSparkX = mx;
+        lastSparkY = my;
         dot.style.opacity = "1";
         ringEl.style.opacity = "1";
       }
       dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
+
+      const moved = Math.hypot(mx - lastSparkX, my - lastSparkY);
+      if (moved > 10) {
+        spawnSparks(rx, ry, hovering ? 3 : 2, 0.6, 2.1, 18 * scale);
+        lastSparkX = mx;
+        lastSparkY = my;
+      }
     });
 
     document.addEventListener("pointerover", (e) => {
@@ -525,6 +590,7 @@
     document.addEventListener("pointerdown", (e) => {
       pressed = true;
       tScale = 0.72;
+      spawnSparks(e.clientX, e.clientY, 20, 1.8, 5.2, 6);
       const burst = document.createElement("div");
       burst.className = "cursor-burst";
       burst.style.setProperty("--bx", `${e.clientX}px`);
@@ -558,6 +624,39 @@
         const sy = (scale * (1 - speed * 0.45)).toFixed(3);
 
         ringEl.style.transform = `translate3d(${rx}px,${ry}px,0) rotate(${angle.toFixed(1)}deg) scale(${sx},${sy})`;
+
+        if (sCtx) {
+          sCtx.clearRect(0, 0, sw, sh);
+          for (let i = sparks.length - 1; i >= 0; i--) {
+            const sp = sparks[i];
+            sp.px = sp.x;
+            sp.py = sp.y;
+            sp.x += sp.vx;
+            sp.y += sp.vy;
+            sp.vx *= 0.96;
+            sp.vy = sp.vy * 0.96 + 0.045;
+            sp.life -= sp.decay;
+
+            if (sp.life <= 0) {
+              sparks.splice(i, 1);
+              continue;
+            }
+
+            const a = sp.life * 0.95;
+            sCtx.beginPath();
+            sCtx.moveTo(sp.px, sp.py);
+            sCtx.lineTo(sp.x, sp.y);
+            sCtx.strokeStyle = `rgba(${sp.rgb[0]}, ${sp.rgb[1]}, ${sp.rgb[2]}, ${a * 0.7})`;
+            sCtx.lineWidth = sp.size;
+            sCtx.lineCap = "round";
+            sCtx.stroke();
+
+            sCtx.beginPath();
+            sCtx.arc(sp.x, sp.y, sp.size * 0.85, 0, Math.PI * 2);
+            sCtx.fillStyle = `rgba(${sp.rgb[0]}, ${sp.rgb[1]}, ${sp.rgb[2]}, ${a})`;
+            sCtx.fill();
+          }
+        }
       }
       requestAnimationFrame(cursorLoop);
     })();
