@@ -517,17 +517,25 @@
 
     document.addEventListener("pointerover", (e) => {
       hovering = !!e.target.closest("a, button, summary");
-      if (!pressed) tScale = hovering ? 1.7 : 1;
+      dot.classList.toggle("is-hover", hovering);
+      ringEl.classList.toggle("is-hover", hovering);
+      if (!pressed) tScale = hovering ? 1.75 : 1;
     });
 
-    document.addEventListener("pointerdown", () => {
+    document.addEventListener("pointerdown", (e) => {
       pressed = true;
-      tScale = 0.8;
+      tScale = 0.72;
+      const burst = document.createElement("div");
+      burst.className = "cursor-burst";
+      burst.style.setProperty("--bx", `${e.clientX}px`);
+      burst.style.setProperty("--by", `${e.clientY}px`);
+      document.body.appendChild(burst);
+      burst.addEventListener("animationend", () => burst.remove(), { once: true });
     });
 
     document.addEventListener("pointerup", () => {
       pressed = false;
-      tScale = hovering ? 1.7 : 1;
+      tScale = hovering ? 1.75 : 1;
     });
 
     document.documentElement.addEventListener("pointerleave", () => {
@@ -538,11 +546,18 @@
 
     (function cursorLoop() {
       if (!document.hidden) {
-        rx += (mx - rx) * 0.16;
-        ry += (my - ry) * 0.16;
+        const dx = mx - rx;
+        const dy = my - ry;
+        rx += dx * 0.16;
+        ry += dy * 0.16;
         scale += (tScale - scale) * 0.22;
-        ringEl.style.transform = `translate3d(${rx}px,${ry}px,0) scale(${scale.toFixed(3)})`;
-        ringEl.style.background = scale > 1.3 ? "rgba(168, 117, 255, 0.12)" : "transparent";
+
+        const speed = Math.min(Math.hypot(dx, dy) * 0.012, 0.35);
+        const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+        const sx = (scale * (1 + speed)).toFixed(3);
+        const sy = (scale * (1 - speed * 0.45)).toFixed(3);
+
+        ringEl.style.transform = `translate3d(${rx}px,${ry}px,0) rotate(${angle.toFixed(1)}deg) scale(${sx},${sy})`;
       }
       requestAnimationFrame(cursorLoop);
     })();

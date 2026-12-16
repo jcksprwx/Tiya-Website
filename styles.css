@@ -70,16 +70,54 @@ code {
   will-change: transform, opacity;
 }
 .cursor-dot {
-  width: 6px; height: 6px;
-  margin: -3px 0 0 -3px;
-  background: var(--red-2);
-  box-shadow: 0 0 10px rgba(255, 59, 99, 0.75);
+  width: 7px; height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  background: radial-gradient(circle, #ffffff 20%, var(--red-2) 100%);
+  box-shadow: 0 0 14px rgba(255, 59, 99, 0.9), 0 0 28px rgba(168, 117, 255, 0.55);
+  transition: opacity 0.25s ease, width 0.2s var(--ease), height 0.2s var(--ease), margin 0.2s var(--ease);
+}
+.cursor-dot.is-hover {
+  width: 10px; height: 10px;
+  margin: -5px 0 0 -5px;
 }
 .cursor-ring {
-  width: 36px; height: 36px;
-  margin: -18px 0 0 -18px;
-  border: 1.5px solid rgba(168, 117, 255, 0.7);
-  transition: opacity 0.3s ease;
+  width: 40px; height: 40px;
+  margin: -20px 0 0 -20px;
+  transition: opacity 0.3s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.cursor-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 1.75px;
+  background: conic-gradient(from 0deg, #ff3b63, #a875ff, #38bdf8, #10b981, #ff3b63);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: cursor-spin 4s linear infinite;
+}
+.cursor-ring.is-hover {
+  background-color: rgba(168, 117, 255, 0.12);
+  box-shadow: 0 0 24px rgba(168, 117, 255, 0.28), inset 0 0 14px rgba(255, 59, 99, 0.12);
+}
+.cursor-burst {
+  position: fixed;
+  top: 0; left: 0;
+  width: 14px; height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(168, 117, 255, 0.85);
+  pointer-events: none;
+  z-index: 9999;
+  animation: cursor-ripple 0.55s var(--ease) forwards;
+}
+@keyframes cursor-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes cursor-ripple {
+  0% { transform: translate3d(var(--bx), var(--by), 0) scale(0.6); opacity: 0.9; }
+  100% { transform: translate3d(var(--bx), var(--by), 0) scale(3.4); opacity: 0; }
 }
 html.fx-cursor, html.fx-cursor * { cursor: none !important; }
 
