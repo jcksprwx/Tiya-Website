@@ -184,5 +184,29 @@ window.TIYA_PROJECTS = [
     ],
     icon: "photo",
     iconImg: "icons/tiyabg.svg"
+  },
+  {
+    id: "tiyaapps",
+    name: "Tiya Apps",
+    shortName: "Apps",
+    category: "Utilities",
+    status: "Active",
+    tagline: "Discover. Explore. Download.",
+    description:
+      "An independent directory of third-party open-source and freeware applications. Discover software, explore features, inspect GitHub repositories, and download official releases directly.",
+    website: "https://tiyaapps.pages.dev",
+    github: "https://github.com/jcksprwx/TiyaApps",
+    repo: "jcksprwx/TiyaApps",
+    accent: "#10b981",
+    accent2: "#38bdf8",
+    platforms: ["Web"],
+    stack: ["Open Source", "Freeware", "Directory"],
+    highlights: [
+      "Curated open-source & freeware catalog",
+      "Inspect GitHub repos & official releases",
+      "Direct downloads without bundleware"
+    ],
+    icon: "download",
+    iconImg: "icons/tiyaapps.svg"
   }
 ];
